@@ -15,10 +15,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import tr.edu.sakarya.bil002.dto.AccountCreateRequest;
+import tr.edu.sakarya.bil002.dto.AccountSummaryResponse;
 import tr.edu.sakarya.bil002.dto.DepositRequest;
 import tr.edu.sakarya.bil002.dto.WithdrawRequest;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.Transaction;
+import tr.edu.sakarya.bil002.model.TransactionStatus;
+import tr.edu.sakarya.bil002.model.TransactionType;
 import tr.edu.sakarya.bil002.service.AccountService;
 
 @RestController
@@ -85,5 +88,21 @@ public class AccountController {
     @GetMapping("/{accountNumber}/transactions")
     public ResponseEntity<List<Transaction>> getTransactions(@PathVariable String accountNumber) {
         return ResponseEntity.ok(accountService.getTransactionHistory(accountNumber));
+    }
+
+    @GetMapping("/{accountNumber}/summary")
+    public ResponseEntity<AccountSummaryResponse> getAccountSummary(@PathVariable String accountNumber) {
+        List<Transaction> transactions = accountService.getTransactionHistory(accountNumber);
+        double totalDeposited = transactions.stream()
+                .filter(t -> t.getType() == TransactionType.DEPOSIT && t.getStatus() == TransactionStatus.SUCCESS)
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+        double totalWithdrawn = transactions.stream()
+                .filter(t -> t.getType() == TransactionType.WITHDRAWAL && t.getStatus() == TransactionStatus.SUCCESS)
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+        AccountSummaryResponse summary = new AccountSummaryResponse(
+                accountNumber, totalDeposited, totalWithdrawn, transactions.size());
+        return ResponseEntity.ok(summary);
     }
 }
