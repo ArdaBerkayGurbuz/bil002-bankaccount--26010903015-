@@ -8,7 +8,7 @@
 
 > Bu rapor BYS üzerinden teslim edilir (son tarih: 18 Aralık 2026 Cuma). Bölüm 1–10 Kısım 1'i, "KISIM 2" başlığı Selenium/Cucumber çalışmasını kapsar.
 >
-> **Okuma notu:** Tablolardaki test metot adları doğrudan kaynak koddan üretilmiştir. `✔` = `mvn test -DexcludedGroups=hata` (CI'nın zorunlu yeşil kolu) içinde geçen test; `✘ (H-xx)` = `@Tag("hata")` / `@hata` ile işaretli, kasıtlı hatayı yakalayan (kırmızı olması beklenen) test. Doğrulama koşusu (8 Aralık 2026, yerel Maven): `mvn -B checkstyle:check` → 0 ihlal; `mvn -B test -DexcludedGroups=hata` → **146 test, 0 hata (yeşil)**; `mvn -B test -Dgroups=hata` → **41 test, hepsi kırmızı (29 JUnit + 12 BDD senaryosu)** — yani etiketlenen her test bir kasıtlı hatayı yakaladı, hiçbiri yanlışlıkla geçmedi. Commit: <<DOLDUR: son commit hash>>.
+> **Okuma notu:** Tablolardaki test metot adları doğrudan kaynak koddan üretilmiştir. `✔` = `mvn test -DexcludedGroups=hata` (CI'nın zorunlu yeşil kolu) içinde geçen test; `✘ (H-xx)` = `@Tag("hata")` / `@hata` ile işaretli, kasıtlı hatayı yakalayan (kırmızı olması beklenen) test. Doğrulama koşusu (8 Aralık 2026, yerel Maven): `mvn -B checkstyle:check` → 0 ihlal; `mvn -B test -DexcludedGroups=hata` → **146 test, 0 hata (yeşil)**; `mvn -B test -Dgroups=hata` → **41 test, hepsi kırmızı (29 JUnit + 12 BDD senaryosu)** — yani etiketlenen her test bir kasıtlı hatayı yakaladı, hiçbiri yanlışlıkla geçmedi. Doğrulanan commit: `76f3699` (GitHub Actions çalışması 48075378057 aynı sonucu verdi).
 
 ---
 
@@ -33,7 +33,7 @@ Araçlar: **Checkstyle** (`checkstyle.xml`, Maven `checkstyle:check`, CI'nın il
 | 11 | Manuel inceleme | `AccountController.java:51` | `.orElse(ResponseEntity.ok(null))` — bulunamayan hesap 200 + boş gövde döner | Orta | R-10.2 → **H-14** |
 | 12 | Manuel inceleme | `AccountService` (tümü) | Reddedilen yatırma/çekimde `FAILED` işlem kaydı oluşturulmuyor | Düşük | R-2.7, R-3.8 → **H-12, H-13** |
 | 13 | Manuel inceleme | `Account` bakiyesi `Double` | Para için kayan nokta kullanımı birikimli yuvarlama hatası riski taşır (`BigDecimal` önerilir) | Düşük | Tasarım notu — kuruş toleransı (G-2) sayesinde testler 0,001 tolerans kullanır; kasıtlı hata listesinde yok |
-| 14 | Manuel inceleme | `AccountService.deposit/withdraw/transfer` | Okuma-değiştirme-yazma adımlarında kilit/versiyon yok (`@Transactional` yeterli izolasyon sağlamaz) | Yüksek | Eşzamanlı isteklerde kayıp güncelleme → **H-15** (JMeter ile doğrulanacak) |
+| 14 | Manuel inceleme | `AccountService.deposit/withdraw/transfer` | Okuma-değiştirme-yazma adımlarında kilit/versiyon yok (`@Transactional` yeterli izolasyon sağlamaz) | Yüksek | Eşzamanlı isteklerde kayıp güncelleme → **H-15** (JMeter ile doğrulandı) |
 
 ---
 
@@ -216,7 +216,7 @@ Cucumber-JVM 7.18.1 + `cucumber-spring`; özellikler Gherkin, adım metinleri T�
 | `faiz_hesaplama.feature` | 9 | Faiz: tam bölünen ve kuruşlu bakiyeler (✘ H-10) | ✔ / 3 ✘ |
 | **Toplam** | **55** | 6 feature, 5 yeni adım sınıfı + 1 mevcut | 43 ✔ beklenen (CI), 12 `@hata` |
 
-Cucumber çıktısı: ana kolda `Tests run: 43, Failures: 0` (55 senaryo − 12 `@hata`); `@hata` kolunda `Tests run: 12, Failures: 10, Errors: 2` (hepsi kırmızı, beklenen). Ekran görüntüsü: `docs/img/bdd-sonuc.png` <<DOLDUR>>
+Cucumber çıktısı: ana kolda `Tests run: 43, Failures: 0` (55 senaryo − 12 `@hata`); `@hata` kolunda `Tests run: 12, Failures: 10, Errors: 2` (hepsi kırmızı, beklenen). Kanıt: GitHub Actions çalışması 48075378057 günlüğü (Testleri çalıştır / `@hata` adımları).
 
 ---
 
@@ -272,7 +272,7 @@ Cucumber çıktısı: ana kolda `Tests run: 43, Failures: 0` (55 senaryo − 12 
 | API-41 | `TransactionControllerIntegrationTest.history_transferSonrasiKayitlar_200Donmeli` | GET | `/api/transactions/{no}` | 200 | 200 | ✔ |
 | API-42 | `TransactionControllerIntegrationTest.history_olmayanHesap_404Donmeli` | GET | `/api/transactions/{no} (yok)` | 404 | 404 | ✔ |
 
-Postman Runner özeti (yerel): <<DOLDUR: Passed/Failed sayıları, ekran görüntüsü `docs/img/postman-sonuc.png`>>
+Postman koleksiyonu canlı servise karşı `newman` ile koşuldu (8 Aralık 2026; ham çıktı `docs/postman/sonuclar/newman-canli.txt`, JSON `newman-canli.json`; token çıktılardan temizlidir). **64 istek, 114 doğrulama: 96 geçti, 18 başarısız.** Başarısız 18 doğrulamanın 16'sı kasıtlı hataları yakalayan (14 istek), 2'si canlıda bulunmayan yerel TDD uç noktasına aittir (PM-63, beklenen). Ayrıntı Bölüm 9.3'te.
 
 ---
 
@@ -282,14 +282,23 @@ Araç: Apache JMeter — `performans/bankaccount-yuk-testi.jmx`; özet betiği `
 
 | Senaryo | Kullanıcı Sayısı | Ort. Yanıt Süresi (ms) | 90p (ms) | Throughput (istek/sn) | Hata % |
 |---|---|---|---|---|---|
-| S1: Para yatırma (10 TL) + bakiye sorgu, 60 sn | 50 | <<DOLDUR>> | <<DOLDUR>> | <<DOLDUR>> | <<DOLDUR>> |
-| S2: Transfer A→B (1 TL), 30 sn | 20 | <<DOLDUR>> | <<DOLDUR>> | <<DOLDUR>> | <<DOLDUR>> |
+| S1: Para yatırma 10 TL (`Para yatır 10 TL`, 6290 istek), 60 sn | 50 | 124,8 | 150 | 104,8 | 0,00 |
+| S1: Bakiye sorgulama (`Bakiye sorgula`, 6268 istek), 60 sn | 50 | 120,8 | 143 | 105,2 | 0,00 |
+| S2: Transfer A→B 1 TL (2477 istek), 30 sn | 20 | 116,9 | 135 | 82,4 | 0,00 |
 
-**Yorum:** <<DOLDUR: yanıt süreleri kabul edilebilir mi, 90p ortalamadan ne kadar sapıyor, hata % neden >0 / =0>>
+**Yorum:** Toplam 15.043 istek 1 dk 33 sn'de tamamlandı (ortalama 121 ms, en yüksek 817 ms; ilk saniyedeki bağlantı kurulumu). Ortalama yanıt süreleri 117–125 ms, 90. persentil 135–150 ms'dir; yani 90p ortalamanın yaklaşık %15–20 üzerindedir ve dağılım dardır — 50 eşzamanlı kullanıcıda bile servis kararlı ve hızlıdır. Hata yüzdesi API örnekleyicilerinde **%0**'dır: her istek 200 OK döndü (HTTP düzeyinde hata yok). Tek hatalı örnek (%0,01) tutarlılık denetimidir; yani sorun hız değil **veri doğruluğudur** — servis hızlı ama eşzamanlı yazmalarda yanlış sonuç üretiyor.
 
-**Tutarlılık denetimi (tearDown):** Yatırım hesabının son bakiyesi = başarılı yatırma sayısı × 10 TL olmalı; A+B toplamı = 100.000 TL korunmalı. Sonuç dosyası: `performans/sonuclar/tutarlilik-sonucu.txt` → <<DOLDUR: beklenen / gerçekleşen bakiye. Fark varsa **H-15** (eşzamanlılıkta kayıp güncelleme) kesinleşir; fark yoksa H-15 raporda "gözlemlenmedi" olarak bırakılır ve Bölüm 9'daki satır silinir.>>
+**Tutarlılık denetimi (tearDown):** Yatırım hesabının son bakiyesi = başarılı yatırma sayısı × 10 TL olmalı; A+B toplamı = 100.000 TL korunmalı. Sonuç dosyası: `performans/sonuclar/tutarlilik-sonucu.txt` → **Tutarsız (H-15 doğrulandı):**
 
-Grafik / HTML rapor: `performans/sonuclar/` ve `docs/img/jmeter-ozet.png` <<DOLDUR>>
+| Denetim | Beklenen | Gerçekleşen | Fark |
+|---|---|---|---|
+| Yatırma hesabı bakiyesi (6290 başarılı yatırma × 10 TL) | 62.900 TL | **46.910 TL** | −15.990 TL (≈ 1.599 yatırma kayboldu, %25) |
+| Hesap B bakiyesi (2477 başarılı transfer × 1 TL) | 2.477 TL | **1.932 TL** | −545 TL |
+| A + B toplamı (para korunmalı) | 100.000 TL | **100.053 TL** | +53 TL (yoktan para oluştu) |
+
+Bütün istekler 200 döndüğü hâlde bakiyeler tutmuyor: aynı hesaba eşzamanlı yapılan okuma-değiştirme-yazma adımları birbirinin üzerine yazıyor (kayıp güncelleme). Sonuç dosyası: `performans/sonuclar/tutarlilik-sonucu.txt`.
+
+Grafik / HTML rapor: JMeter HTML panosu `performans/sonuclar/html-rapor/index.html`; ham örnekler `sonuclar.jtl`; özet `ozet-ciktisi.txt`.
 
 ---
 
@@ -324,7 +333,7 @@ Grafik / HTML rapor: `performans/sonuclar/` ve `docs/img/jmeter-ozet.png` <<DOLD
 | H-12 | Reddedilen yatırmada `FAILED` işlem kaydı oluşmuyor | Beyaz kutu | Düşük |
 | H-13 | Reddedilen çekimde `FAILED` işlem kaydı oluşmuyor | Beyaz kutu | Düşük |
 | H-14 | Olmayan hesap sorgusu 404 yerine 200 + boş gövde dönüyor | API | Orta |
-| H-15 | Eşzamanlı isteklerde bakiye güncellemeleri kaybolabiliyor (yarış durumu) | Performans (JMeter) / canlı servis | Kritik (*JMeter ile doğrulanacak*) |
+| H-15 | Eşzamanlı isteklerde bakiye güncellemeleri kaybolabiliyor (yarış durumu) | Performans (JMeter) / canlı servis | Kritik (**JMeter ile doğrulandı**) |
 | H-16 | Hesap numarası benzersizliği garanti edilmiyor | Beyaz kutu (statik inceleme + yansıma testi) | Yüksek |
 
 ### 9.2 Ayrıntılı kayıtlar
@@ -412,7 +421,7 @@ Grafik / HTML rapor: `performans/sonuclar/` ve `docs/img/jmeter-ozet.png` <<DOLD
 **H-15 — Yarış durumu (eşzamanlı istekler)**
 - İhlal: R-2.5 / R-4.6 (bakiye doğruluğu), G-5.
 - Yeniden üretme: aynı hesaba çok sayıda eşzamanlı 10 TL yatırma (JMeter S1, 50 kullanıcı).
-- Beklenen / Gerçekleşen: son bakiye = başarılı yatırma sayısı × 10 / <<DOLDUR: JMeter tutarlılık sonucu>>.
+- Beklenen / Gerçekleşen: son bakiye = başarılı yatırma sayısı × 10 / **6290 yatırma → 62.900 TL beklenirken 46.910 TL** (transferde A+B = 100.053 TL, B 1.932 TL; beklenen 100.000 / 2.477). **Canlı serviste JMeter ile doğrulandı.**
 - Yakalayan test: `performans/bankaccount-yuk-testi.jmx` (tearDown tutarlılık denetimi). Yalnızca eşzamanlılık altında görülebilir; birim ve MockMvc testleri tek iş parçacığıyla çalıştığı için yakalayamaz.
 
 **H-16 — Hesap numarası benzersizliği**
@@ -425,9 +434,9 @@ Grafik / HTML rapor: `performans/sonuclar/` ve `docs/img/jmeter-ozet.png` <<DOLD
 
 Canlı servise (`https://lab.mykucukkara.com/s/<TOKEN>`) yalnızca API üzerinden eriştim; her senaryoda yeni hesap açıldı (veritabanı bellekte, yeniden başlatmada sıfırlanır). Postman koleksiyonu `BIL002-Canli` ortamıyla çalıştırıldı.
 
-- Sonuç: <<DOLDUR: Postman Runner — kaç istek geçti / kaldı; hangi PM istekleri H-xx ile eşleşti>>
-- Canlı servis ile yerel arasındaki fark: <<DOLDUR: yerelde bulduğumuz H-xx'lerin canlıda da görüldüğü / görülmediği; ek bulgu varsa yeni H-17… kaydı (R-kodu, adımlar, beklenen/gerçekleşen)>>
-- **Yalnızca canlı servis/eşzamanlılıkla bulunan:** H-15 (JMeter tutarlılık denetimi) ve R-1.5'in eşzamanlı yönü. <<DOLDUR: gözlem sonucu>>
+- Sonuç: 64 istekten **50'si** tüm doğrulamalarını geçti; **14 istek** kasıtlı hatayı yakaladı (toplam 16 başarısız doğrulama): PM-05 → H-02 (negatif başlangıç bakiyesi 201), PM-09 → H-14 (olmayan hesap 200), PM-11 → H-01 (0 TL yatırma 200), PM-18 → H-12 (FAILED yatırma kaydı yok), PM-24 → H-04 (tam bakiye çekimi 422), PM-28 → H-13 (FAILED çekim kaydı yok), PM-30 → H-05 (PREMIUM 20.000 TL çekimi 422), PM-33 → H-06 (tekrar dondurma 200), PM-35 → H-03 (dondurulmuş hesaptan çekim 200), PM-36 → H-08 (FROZEN hedefe transfer 200), PM-47 → H-07 (bakiyeli hesabı kapatma 200), PM-49 → H-09 (aynı hesaba transfer 200), PM-59 ve PM-61 → H-10 (faiz 1002 / 1004 çıktı; 1002,5 / 1004,17 beklenir). PM-63 (2 doğrulama) canlıda olmayan yerel uç noktadır; 404 beklenen ve hata sayılmaz.
+- Canlı servis ile yerel arasındaki fark: Yerelde bulduğumuz 16 hatanın **13'ü (H-01…H-10, H-12, H-13, H-14) canlıda da aynen görüldü**; davranış kod incelemesiyle uyumludur, yani canlı servis yerel kodla aynı kasıtlı hataları içeriyor. Postman ile görülmeyenler: H-11 (geçmiş tarihli kayıt gerektirir), H-16 (üretici sabitlenerek yalnızca birim testle gösterilir) ve H-15 (JMeter ile görüldü). Yeni bir hata (H-17) bulunmadı.
+- **Yalnızca canlı servis/eşzamanlılıkla bulunan:** H-15 (JMeter tutarlılık denetimi) ve R-1.5'in eşzamanlı yönü. **Gözlem:** 70 eşzamanlı kullanıcıyla yatırma bakiyesi %25, transfer hedef bakiyesi %22 oranında eksik kaldı; A+B toplamı 53 TL fazla çıktı. Bu, tek iş parçacıklı hiçbir testle (birim, MockMvc, Postman) görülemez; yalnızca eşzamanlı yükte ortaya çıkar. Hesap numarası çakışması bu koşuda gözlenmedi (yalnızca 3 hesap açıldı).
 - Not: `GET /summary` canlıda yoktur (TDD ile yerelde eklenen uç nokta); bu nedenle Postman'de "yalnızca yerel" klasöründedir ve canlı koşuda 404 beklenir.
 
 ---
