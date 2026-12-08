@@ -145,8 +145,8 @@ Test metotları: K1 `AccountServiceBlackBoxTest.transfer_ikisiDeAktif_basarili`,
 
 Sınıflar: `AccountServiceWhiteBoxTest` (her dal için ayrı yorum satırlı test), `TransactionServiceWhiteBoxTest`, `AccountNumberWhiteBoxTest`. JaCoCo raporu: `target/site/jacoco/index.html`; özet CSV: `docs/kapsama/jacoco.csv`; görüntü: `docs/img/jacoco-kapsama.png`.
 
-**Branch Coverage:** <<DOLDUR: jacoco.csv → BRANCH_COVERED / (BRANCH_COVERED + BRANCH_MISSED), AccountService ve genel>>
-**Statement (Instruction/Line) Coverage:** <<DOLDUR: LINE_COVERED / (LINE_COVERED + LINE_MISSED)>>
+**Branch Coverage:** genel **%96,4** (54/56 dal); iş mantığı sınıflarında **%100** — `AccountService` 48/48, `TransactionService` 4/4.
+**Statement (Instruction/Line) Coverage:** satır **%84,0** (289/344), komut (instruction) **%90,0** (1232/1369), metot %83,3 (115/138). İş mantığı sınıflarında satır kapsaması %100'dür: `AccountService` 109/109, `TransactionService` 22/22, `AccountController` 18/18, `TransactionController` 9/9. Ölçüm: GitHub Actions çalışması 48075378057 (JaCoCo 0.8.12, `jacoco.csv`).
 
 ![JaCoCo kapsama özeti](img/jacoco-kapsama.png)
 
@@ -177,7 +177,7 @@ Sınıflar: `AccountServiceWhiteBoxTest` (her dal için ayrı yorum satırlı te
 | `TransactionService.sumByType` | `type` ≠ aranan, `status` ≠ SUCCESS, boş liste | `TransactionServiceWhiteBoxTest.calculateSummary_basarisizVeFarkliTipliKayitlarToplamaKatilmamali`, `…calculateSummary_islemYoksa_sifirDonmeli` | ✔ |
 | `generateAccountNumber` | aynı numara tekrar üretilirse | `AccountNumberWhiteBoxTest.createAccount_ayniNumaraUretilirse_ikinciHesapFarkliNumaraAlmali` | ✔ (✘ H-16) |
 
-**Kapsanamayan dallar ve nedenleri:** <<DOLDUR: jacoco index.html'de kırmızı/sarı kalan satırlar. Beklenen: `GlobalExceptionHandler` içindeki genel `Exception` dalı ve `Application.main` — MockMvc/servis testleriyle tetiklenmeyen altyapı kodu; iş mantığı dalı değil.>>
+**Kapsanamayan dallar ve nedenleri:** Kaçan 2 dal tamamen `GlobalExceptionHandler.handleOther` içindeki `ex instanceof ErrorResponse` koşulunun iki yönüdür (0/2). Bu, tüm özel iş kuralı istisnalarının yakalanmadığı durumda çalışan genel güvenlik ağıdır; MockMvc/servis testlerinde tanımlı hiçbir istek bu yola düşmediği için tetiklenmemiştir, iş mantığı dalı değildir. Kalan %16 satır boşluğu `model` sınıflarındaki getter/setter (`Account` 29/41, `Transaction` 23/37), istek DTO'larındaki erişimciler (`DepositRequest`, `WithdrawRequest`, `TransferRequest`, `AccountCreateRequest`) ve `BankAccountApplication.main` içindeki altyapı kodundan oluşur.
 
 ---
 
