@@ -308,8 +308,12 @@ Grafik / HTML rapor: JMeter HTML panosu `performans/sonuclar/html-rapor/index.ht
 
 - Yeşil rozet: README'nin başında (`actions/workflows/ci.yml/badge.svg`).
 - Son çalışma bağlantısı: https://github.com/ArdaBerkayGurbuz/bil002-bankaccount--26010903015-/actions/runs/48075378057 (yeşil: 146 test geçti; `@hata` kolunda 41 testin 41'i kırmızı = hatayı yakaladı).
-- Pipeline ekran görüntüsü: `docs/img/ci-pipeline.png` — <<DOLDUR>>
-- Summary sayfasındaki `@hata` özeti: `docs/img/ci-hata-ozeti.png` — <<DOLDUR>>
+- Pipeline ekran görüntüsü:
+
+  ![CI pipeline](img/ci-pipeline.png)
+- Summary sayfasındaki `@hata` özeti (41 testin 41'i hatayı yakaladı):
+
+  ![CI @hata özeti](img/ci-hata-ozeti.png)
 
 ---
 
@@ -522,5 +526,7 @@ Adım tanımları (`GirisAdimlari`, `SepetAdimlari`, `OdemeAdimlari`) hiçbir lo
 
 `mvn test -Dheadless=true` → `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`; GitHub Actions headless Chrome).
 
-Cucumber HTML raporu: `target/cucumber.html` → ekran görüntüsü `docs/img/k2-cucumber-rapor.png` <<DOLDUR>>
+Cucumber HTML raporu CI'da `target/cucumber.html` olarak artifact'a yüklenir (yerelde `mvn test` sonrası `target/cucumber.html`). CI çalışması:
+
+![Kısım 2 CI](img/k2-ci-yesil.png)
 GitHub Actions: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015/actions/runs/48076632088 (başarılı; rozet depo README'sinde).
