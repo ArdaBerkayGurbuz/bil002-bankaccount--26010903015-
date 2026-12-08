@@ -77,6 +77,25 @@ jobs:
         if: always()
         run: mvn -B jacoco:report
 
+      - name: JaCoCo kapsama özeti
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import csv
+          rows = list(csv.DictReader(open("target/site/jacoco/jacoco.csv")))
+          tot = {}
+          for r in rows:
+              for k in ("INSTRUCTION", "BRANCH", "LINE", "METHOD"):
+                  tot.setdefault(k, [0, 0])
+                  tot[k][0] += int(r[k + "_COVERED"])
+                  tot[k][1] += int(r[k + "_MISSED"])
+              b = int(r["BRANCH_COVERED"]) + int(r["BRANCH_MISSED"])
+              l = int(r["LINE_COVERED"]) + int(r["LINE_MISSED"])
+              print(f"KAPSAMA-SINIF {r['PACKAGE'].split('.')[-1]}.{r['CLASS']}: dal {r['BRANCH_COVERED']}/{b}, satir {r['LINE_COVERED']}/{l}")
+          for k, (c, m) in tot.items():
+              print(f"KAPSAMA-TOPLAM {k}: {c}/{c + m} = %{100 * c / (c + m):.1f}")
+          EOF
+
       - name: JaCoCo raporunu yükle
         if: always()
         uses: actions/upload-artifact@v7
