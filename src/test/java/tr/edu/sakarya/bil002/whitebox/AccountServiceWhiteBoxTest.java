@@ -176,7 +176,7 @@ class AccountServiceWhiteBoxTest {
     @Tag("hata")
     @Test
     void withdraw_reddedilenDeneme_failedKaydiOlusmali() {
-        Account hesap = accountService.createAccount("Fail Withdraw", "STANDARD", 100.0);
+        Account hesap = accountService.createAccount("Fail Withdraw", "STANDARD", 10_000.0);
         assertThrows(LimitExceededException.class,
                 () -> accountService.withdraw(hesap.getAccountNumber(), 6_000.0));
 
