@@ -186,7 +186,14 @@ Sınıflar: `AccountServiceWhiteBoxTest` (her dal için ayrı yorum satırlı te
 **Özellik:** `GET /api/accounts/{accountNumber}/summary` — hesap özeti (toplam yatırılan, toplam çekilen, işlem sayısı). Gereksinim belgesindeki hiçbir kuralı değiştirmez; yalnızca yeni bir okuma uç noktasıdır (ödevin TDD için tek izin verdiği `src/main` ekleme alanı).
 
 - **Kırmızı (Red):** Önce `AccountSummaryTddTest` yazıldı; uç nokta henüz yok → test başarısız (404 / derleme hatası). Commit: `9bf35be test(red): hesap ozeti endpointi icin basarisiz TDD testi eklendi`.
-  Hata çıktısı: <<DOLDUR: `git checkout 9bf35be` ardından `mvn test -Dtest=AccountSummaryTddTest` çıktısının ilgili kısmı (`Status expected:<200> but was:<404>` benzeri) + ekran görüntüsü `docs/img/tdd-red.png`>>
+  Hata çıktısı (9bf35be commit'i üzerinde GitHub Actions çalışması 48077446926, `AccountSummaryTddTest`):
+  ```
+  [ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0 -- in tr.edu.sakarya.bil002.tdd.AccountSummaryTddTest
+  [ERROR] ...AccountSummaryTddTest.getAccountSummary_gecerliHesap_ozetBilgileriDonmeli <<< FAILURE!
+  java.lang.AssertionError: Status expected:<200> but was:<404>
+  	at ...AccountSummaryTddTest.getAccountSummary_gecerliHesap_ozetBilgileriDonmeli(AccountSummaryTddTest.java:42)
+  ```
+  Uç nokta henüz olmadığı için 404 döner; test kırmızıdır. Aynı commit'te diğer tüm testler (örn. `AccountServiceBlackBoxTest` 16/16) geçmektedir.
 - **Yeşil (Green):** Testi geçiren en küçük kod: `AccountController.getAccountSummary` ve `AccountService.getAccountSummary` (+ `AccountSummaryResponse` DTO). Commit: `d4e89f9 feat(green): hesap ozeti endpointi (GET /api/accounts/{no}/summary) eklendi`.
 - **Yeniden düzenleme (Refactor):** Toplam hesaplamaları `AccountService` içinden `TransactionService.calculateSummary/sumByType` katmanına taşındı; davranış değişmedi, testler yeşil kaldı. Commit: `769f501 refactor: hesap ozeti hesaplamasi TransactionService katmanina tasindi`.
 - **Ek test:** Refactor sonrası oluşan yeni dalları kapatmak için `TransactionServiceWhiteBoxTest` eklendi (FAILED ve farklı tipli kayıtlar toplama girmemeli).
