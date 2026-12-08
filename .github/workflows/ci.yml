@@ -96,6 +96,10 @@ jobs:
               print(f"KAPSAMA-TOPLAM {k}: {c}/{c + m} = %{100 * c / (c + m):.1f}")
           EOF
 
+      - name: JaCoCo CSV içeriği (günlüğe)
+        if: always()
+        run: sed 's/^/JACOCOCSV|/' target/site/jacoco/jacoco.csv
+
       - name: JaCoCo raporunu yükle
         if: always()
         uses: actions/upload-artifact@v7
