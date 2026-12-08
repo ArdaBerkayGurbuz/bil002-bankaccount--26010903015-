@@ -1,0 +1,2957 @@
+{
+  "info": {
+    "_postman_id": "9d3e2703-9117-4074-8be8-5d513e03f48a",
+    "name": "BIL002 BankAccount API",
+    "description": "BIL 002 dönem projesi. Ortam değişkeni baseUrl: yerel için http://localhost:8080, canlı servis için https://lab.mykucukkara.com/s/<TOKEN>. Her istekte pm.test doğrulaması vardır; hesap numaraları ortam değişkenleriyle (hesapNo, hesapNo2 ...) istekler arasında taşınır. Kırmızı çıkan testler uygulamadaki hatalara (H-xx) işaret eder.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Hesap açma ve sorgulama",
+      "item": [
+        {
+          "name": "PM-01 Hesap aç (STANDARD, 1000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(1000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Ayse Yilmaz\", \"accountType\": \"STANDARD\", \"initialBalance\": 1000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-02 Hesap aç (PREMIUM, 30000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(30000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo2\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Mehmet Kaya\", \"accountType\": \"PREMIUM\", \"initialBalance\": 30000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-03 Hesap aç - boş ad (R-1.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-1.1 boş ad)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\":\"\",\"accountType\":\"STANDARD\",\"initialBalance\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-04 Hesap aç - geçersiz tür (R-1.2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-1.2 geçersiz tür)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\":\"Ali\",\"accountType\":\"GOLD\",\"initialBalance\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-05 Hesap aç - negatif bakiye (R-1.4, H-02)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-1.4 negatif başlangıç bakiyesi)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\":\"Ali\",\"accountType\":\"STANDARD\",\"initialBalance\":-100}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-06 Hesap aç - bozuk JSON",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (bozuk JSON, Bölüm 7)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{bozuk json",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-07 Tüm hesapları listele",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200\", function () { pm.response.to.have.status(200); });",
+                  "const liste = pm.response.json();",
+                  "pm.test(\"Açılan hesap listede var\", function () { pm.expect(liste.map(h => h.accountNumber)).to.include(pm.environment.get(\"hesapNo\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-08 Hesap sorgula (var)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-10.1)\", function () { pm.response.to.have.status(200); });",
+                  "pm.test(\"Hesap no eşleşiyor\", function () { pm.expect(pm.response.json().accountNumber).to.eql(pm.environment.get(\"hesapNo\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-09 Hesap sorgula (yok) - 404 (R-10.2, H-14)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404 (R-10.2 olmayan hesap)\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/0000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "0000000000"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Para yatırma",
+      "item": [
+        {
+          "name": "PM-10 Para yatır 500 TL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-2.5)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 1500 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(1500, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 500.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-11 Para yatır 0 TL (R-2.2, H-01)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-2.2 sıfır tutar)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 0.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-12 Para yatır negatif (R-2.2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-2.2 negatif tutar)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": -5.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-13 STANDARD limit aşımı 10000.01 (R-2.4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 422 (R-2.4 limit aşımı)\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 10000.01}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-14 Para yatır - olmayan hesap (R-2.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404 (R-2.1)\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/0000000000/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "0000000000",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-15 Para yatır - eksik alan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (eksik amount)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-16 PREMIUM 20000 TL yatır (tür limiti)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (PREMIUM limiti 50000)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 50000 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(50000, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo2}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo2}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 20000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-17 PREMIUM limit aşımı 50000.01 (R-2.4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 422 (R-2.4 limit aşımı)\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo2}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo2}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 50000.01}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-18 Reddedilen yatırma FAILED kaydı bırakmalı (R-2.7, H-12)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-9.2)\", function () { pm.response.to.have.status(200); });",
+                  "const gecmis = pm.response.json();",
+                  "pm.test(\"FAILED DEPOSIT kaydı var (R-2.7)\", function () { pm.expect(gecmis.some(t => t.type === \"DEPOSIT\" && t.status === \"FAILED\")).to.be.true; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "transactions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Para çekme ve günlük limit",
+      "item": [
+        {
+          "name": "PM-19 Para çek 200 TL",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-3.6)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 1300 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(1300, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 200.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-20 Yetersiz bakiye (R-3.4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 422 (R-3.4 yetersiz bakiye)\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 99999.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-21 Para çek 0 TL (R-3.2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-3.2 sıfır tutar)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 0.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-22 Para çek - olmayan hesap (R-3.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404 (R-3.1)\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/0000000000/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "0000000000",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-23 Hesap aç (STANDARD, 100 TL) - tam bakiye testi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(100.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo3\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Tam Bakiye\", \"accountType\": \"STANDARD\", \"initialBalance\": 100.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-24 Tam bakiye çek (R-3.4, H-04)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-3.4 bakiyenin tamamı çekilebilir)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 0 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(0, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo3}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo3}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 100.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-25 Hesap aç (STANDARD, 10000 TL) - günlük limit testi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(10000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo4\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Limit Test\", \"accountType\": \"STANDARD\", \"initialBalance\": 10000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-26 Günlük limit tam 5000 TL çek (R-3.5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-3.5 limit dahil)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 5000 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(5000, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo4}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo4}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 5000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-27 Limit dolunca 0.01 TL çek (R-3.5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 422 (R-3.5 günlük limit aşımı)\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo4}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo4}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 0.01}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-28 Reddedilen çekme FAILED kaydı bırakmalı (R-3.8, H-13)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-9.2)\", function () { pm.response.to.have.status(200); });",
+                  "const gecmis = pm.response.json();",
+                  "pm.test(\"FAILED WITHDRAWAL kaydı var (R-3.8)\", function () { pm.expect(gecmis.some(t => t.type === \"WITHDRAWAL\" && t.status === \"FAILED\")).to.be.true; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo4}}/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo4}}",
+                "transactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-29 Hesap aç (PREMIUM, 25000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(25000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo5\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Premium Limit\", \"accountType\": \"PREMIUM\", \"initialBalance\": 25000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-30 PREMIUM günlük limit tam 20000 TL çek (R-3.5, H-05)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-3.5 PREMIUM limit dahil)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 5000 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(5000, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo5}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo5}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 20000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Durum geçişleri",
+      "item": [
+        {
+          "name": "PM-31 Hesap aç (STANDARD, 500 TL) - durum testleri",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(500.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo6\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Durum Test\", \"accountType\": \"STANDARD\", \"initialBalance\": 500.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-32 Dondur (ACTIVE -> FROZEN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-5.2)\", function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json();",
+                  "pm.test(\"Hesap durumu FROZEN olmalı\", function () { pm.expect(d.status).to.eql(\"FROZEN\"); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 500 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(500, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/freeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "freeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-33 Tekrar dondur (R-5.1, H-06)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-5.1 zaten FROZEN)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/freeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "freeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-34 Dondurulmuş hesaba yatır (R-2.3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-2.3)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 10.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-35 Dondurulmuş hesaptan çek (R-3.3, H-03)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-3.3)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/withdraw",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "withdraw"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 10.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-36 Hedef dondurulmuş transfer (R-4.3, H-08)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-4.3 hedef FROZEN)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"{{hesapNo6}}\",\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-37 Dondurulmuş hesaba faiz (R-8.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-8.1)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/interest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "interest"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-38 Dondurulmuş hesabın geçmişi sorgulanabilir (R-9.4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-9.4)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "transactions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-39 Dondurmayı kaldır (FROZEN -> ACTIVE)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-6.2)\", function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json();",
+                  "pm.test(\"Hesap durumu ACTIVE olmalı\", function () { pm.expect(d.status).to.eql(\"ACTIVE\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/unfreeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "unfreeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-40 ACTIVE hesapta unfreeze (R-6.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-6.1)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/unfreeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "unfreeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-41 Hesap aç (STANDARD, 0 TL) - kapatma testi",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(0.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo7\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Kapatma\", \"accountType\": \"STANDARD\", \"initialBalance\": 0.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-42 Bakiye 0 iken kapat (R-7.3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-7.3)\", function () { pm.response.to.have.status(200); });",
+                  "const d = pm.response.json();",
+                  "pm.test(\"Hesap durumu CLOSED olmalı\", function () { pm.expect(d.status).to.eql(\"CLOSED\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo7}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo7}}",
+                "close"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-43 Tekrar kapat (R-7.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-7.1 zaten CLOSED)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo7}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo7}}",
+                "close"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-44 Kapalı hesabı dondur",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (§4.2 CLOSED + freeze)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo7}}/freeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo7}}",
+                "freeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-45 Kapalı hesabı aç (R-7.4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-7.4 CLOSED son durum)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo7}}/unfreeze",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo7}}",
+                "unfreeze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-46 Kapalı hesaba yatır (R-2.3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-2.3)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo7}}/deposit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo7}}",
+                "deposit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\": 10.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-47 Bakiyeli hesabı kapat (R-7.2, H-07)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 409 (R-7.2 bakiye != 0)\", function () { pm.response.to.have.status(409); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo6}}/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo6}}",
+                "close"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Transfer ve işlem geçmişi",
+      "item": [
+        {
+          "name": "PM-48 Transfer 100 TL (R-4.6)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-4.6)\", function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"{{hesapNo2}}\",\"amount\":100}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-49 Aynı hesaba transfer (R-4.4, H-09)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-4.4 aynı hesap)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"{{hesapNo}}\",\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-50 Yetersiz bakiye transfer (R-4.5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 422 (R-4.5 yetersiz bakiye)\", function () { pm.response.to.have.status(422); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"{{hesapNo2}}\",\"amount\":999999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-51 Olmayan hedef hesap (R-4.2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404 (R-4.2)\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"0000000000\",\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-52 Sıfır tutarlı transfer (R-4.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (R-4.1)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"toAccount\":\"{{hesapNo2}}\",\"amount\":0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-53 Eksik alanlı transfer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 400 (eksik toAccount)\", function () { pm.response.to.have.status(400); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/transfer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"fromAccount\":\"{{hesapNo}}\",\"amount\":10}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-54 İşlem geçmişi (alternatif yol) TRANSFER kaydı içerir",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-9.2)\", function () { pm.response.to.have.status(200); });",
+                  "const gecmis = pm.response.json();",
+                  "pm.test(\"TRANSFER / SUCCESS kaydı var (R-4.7)\", function () { pm.expect(gecmis.some(t => t.type === \"TRANSFER\" && t.status === \"SUCCESS\")).to.be.true; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/{{hesapNo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "{{hesapNo}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-55 İşlem geçmişi - olmayan hesap (R-9.1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404 (R-9.1)\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/transactions/0000000000",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "0000000000"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Faiz hesaplama",
+      "item": [
+        {
+          "name": "PM-56 Hesap aç (STANDARD, 12000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(12000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo8\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Faiz Bir\", \"accountType\": \"STANDARD\", \"initialBalance\": 12000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-57 Faiz uygula - 12000 TL STANDARD (R-8.2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-8.2)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 12030 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(12030, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo8}}/interest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo8}}",
+                "interest"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-58 Hesap aç (STANDARD, 1000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(1000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo9\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Faiz Iki\", \"accountType\": \"STANDARD\", \"initialBalance\": 1000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-59 Faiz uygula - 1000 TL STANDARD = 2,50 TL (R-8.3, H-10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-8.3)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 1002.5 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(1002.5, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo9}}/interest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo9}}",
+                "interest"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-60 Hesap aç (PREMIUM, 1000 TL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 201 Created (R-1.6)\", function () { pm.response.to.have.status(201); });",
+                  "const r = pm.response.json();",
+                  "pm.test(\"Hesap ACTIVE durumda açıldı\", function () { pm.expect(r.status).to.eql(\"ACTIVE\"); });",
+                  "pm.test(\"Başlangıç bakiyesi doğru (R-1.4)\", function () { pm.expect(r.balance).to.eql(1000.0); });",
+                  "pm.test(\"Hesap no 10 haneli ve 0 ile başlamıyor (R-1.5)\", function () { pm.expect(r.accountNumber).to.match(/^[1-9][0-9]{9}$/); });",
+                  "pm.environment.set(\"hesapNo10\", r.accountNumber);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"ownerName\": \"Faiz Uc\", \"accountType\": \"PREMIUM\", \"initialBalance\": 1000.0}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PM-61 Faiz uygula - 1000 TL PREMIUM = 4,17 TL (R-8.3, H-10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200 (R-8.3)\", function () { pm.response.to.have.status(200); });",
+                  "const g = pm.response.json();",
+                  "pm.test(\"Bakiye 1004.17 olmalı\", function () { pm.expect(g.balance).to.be.closeTo(1004.17, 0.001); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo10}}/interest",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo10}}",
+                "interest"
+              ]
+            }
+          }
+        },
+        {
+          "name": "PM-62 Faiz kaydı işlem geçmişinde (R-8.5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200\", function () { pm.response.to.have.status(200); });",
+                  "const gecmis = pm.response.json();",
+                  "pm.test(\"INTEREST / SUCCESS kaydı var (R-8.5)\", function () { pm.expect(gecmis.some(t => t.type === \"INTEREST\" && t.status === \"SUCCESS\")).to.be.true; });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo8}}/transactions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo8}}",
+                "transactions"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Yalnızca yerel - TDD özelliği (canlıda çalıştırmayın)",
+      "item": [
+        {
+          "name": "PM-63 Hesap özeti (yalnızca YEREL, TDD ile eklendi)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 200\", function () { pm.response.to.have.status(200); });",
+                  "const o = pm.response.json();",
+                  "pm.test(\"Özet alanları var\", function () { pm.expect(o).to.have.property(\"totalDeposited\"); pm.expect(o).to.have.property(\"totalWithdrawn\"); pm.expect(o).to.have.property(\"transactionCount\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/{{hesapNo}}/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "{{hesapNo}}",
+                "summary"
+              ]
+            },
+            "description": "Bu uç nokta TDD ile yerel kodumuza eklendi; sunucudaki canlı serviste bulunmaz (404 beklenir)."
+          }
+        },
+        {
+          "name": "PM-64 Hesap özeti - olmayan hesap 404 (yalnızca YEREL)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Durum kodu 404\", function () { pm.response.to.have.status(404); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "User-Agent",
+                "value": "Mozilla/5.0"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/accounts/0000000000/summary",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "accounts",
+                "0000000000",
+                "summary"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
