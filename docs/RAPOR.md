@@ -2,9 +2,9 @@
 
 **Öğrenci Adı:** Arda Berkay Gürbüz
 **Öğrenci No:** 26010903015
-**Tarih:** <<DOLDUR: teslim tarihi — en geç 18 Aralık 2026>>
+**Tarih:** 8 Aralık 2026
 **Kısım 1 Repo URL (BankAccount):** https://github.com/ArdaBerkayGurbuz/bil002-bankaccount--26010903015-
-**Kısım 2 Repo URL (Selenium + Cucumber):** <<DOLDUR: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015 (herkese açık olmalı)>>
+**Kısım 2 Repo URL (Selenium + Cucumber):** https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015
 
 > Bu rapor BYS üzerinden teslim edilir (son tarih: 18 Aralık 2026 Cuma). Bölüm 1–10 Kısım 1'i, "KISIM 2" başlığı Selenium/Cucumber çalışmasını kapsar.
 >
@@ -291,7 +291,7 @@ Grafik / HTML rapor: `performans/sonuclar/` ve `docs/img/jmeter-ozet.png` <<DOLD
 `.github/workflows/ci.yml` (şablonla gelen, **değiştirilmedi**): checkout → Java 17 → Maven önbellek → **Checkstyle** → derleme → **`mvn test -DexcludedGroups=hata`** (zorunlu yeşil) → sonuçları ayırma → **`mvn test -Dgroups=hata`** (`continue-on-error`, kırmızı beklenir) → Summary'ye `@hata` özeti → JaCoCo + test raporu artifact'ları.
 
 - Yeşil rozet: README'nin başında (`actions/workflows/ci.yml/badge.svg`).
-- Son çalışma bağlantısı: <<DOLDUR: Actions run URL>>
+- Son çalışma bağlantısı: https://github.com/ArdaBerkayGurbuz/bil002-bankaccount--26010903015-/actions/runs/48075378057 (yeşil: 146 test geçti; `@hata` kolunda 41 testin 41'i kırmızı = hatayı yakaladı).
 - Pipeline ekran görüntüsü: `docs/img/ci-pipeline.png` — <<DOLDUR>>
 - Summary sayfasındaki `@hata` özeti: `docs/img/ci-hata-ozeti.png` — <<DOLDUR>>
 
@@ -458,7 +458,7 @@ Canlı servise (`https://lab.mykucukkara.com/s/<TOKEN>`) yalnızca API üzerinde
 
 # KISIM 2 — Selenium + Cucumber (Web Otomasyonu)
 
-Ayrı depo: <<DOLDUR: Kısım 2 repo URL>> (herkese açık; Issues açık).
+Ayrı depo: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015 (herkese açık; Issues açık).
 
 ## K2.1 Seçilen Uygulama
 
@@ -504,7 +504,7 @@ Adım tanımları (`GirisAdimlari`, `SepetAdimlari`, `OdemeAdimlari`) hiçbir lo
 
 ## K2.6 Çalıştırma Sonucu
 
-`mvn test -Dheadless=true` → <<DOLDUR: "Tests run: 16, Failures: 0" benzeri çıktı>>
+`mvn test -Dheadless=true` → `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`; GitHub Actions headless Chrome).
 
 Cucumber HTML raporu: `target/cucumber.html` → ekran görüntüsü `docs/img/k2-cucumber-rapor.png` <<DOLDUR>>
-GitHub Actions: <<DOLDUR: Kısım 2 Actions run URL ve rozet>>
+GitHub Actions: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015/actions/runs/48076632088 (başarılı; rozet depo README'sinde).
