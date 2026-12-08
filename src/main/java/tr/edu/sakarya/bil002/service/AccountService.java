@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tr.edu.sakarya.bil002.dto.AccountSummaryResponse;
 import tr.edu.sakarya.bil002.exception.AccountNotFoundException;
 import tr.edu.sakarya.bil002.exception.InsufficientBalanceException;
 import tr.edu.sakarya.bil002.exception.InvalidAccountStateException;
@@ -181,6 +182,13 @@ public class AccountService {
     public List<Transaction> getTransactionHistory(String accountNumber) {
         getAccount(accountNumber);
         return transactionService.getHistory(accountNumber);
+    }
+
+    // TDD Refactor: Önce hesabın varlığını doğrular (404 için), sonra özeti TransactionService'ten alır.
+    @Transactional(readOnly = true)
+    public AccountSummaryResponse getAccountSummary(String accountNumber) {
+        getAccount(accountNumber);
+        return transactionService.calculateSummary(accountNumber);
     }
 
     private void requireActive(Account account) {

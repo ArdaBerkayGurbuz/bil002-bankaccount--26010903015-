@@ -7,6 +7,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import tr.edu.sakarya.bil002.dto.AccountSummaryResponse;
 import tr.edu.sakarya.bil002.model.Account;
 import tr.edu.sakarya.bil002.model.Transaction;
 import tr.edu.sakarya.bil002.model.TransactionStatus;
@@ -44,6 +45,23 @@ public class TransactionService {
                 .findByAccountNumberAndTypeAndStatus(accountNumber, TransactionType.WITHDRAWAL,
                         TransactionStatus.SUCCESS)
                 .stream()
+                .mapToDouble(Transaction::getAmount)
+                .sum();
+    }
+
+    // TDD Refactor: Özet hesaplama mantığı Controller'dan TransactionService'e taşındı.
+    @Transactional(readOnly = true)
+    public AccountSummaryResponse calculateSummary(String accountNumber) {
+        List<Transaction> transactions = getHistory(accountNumber);
+        double totalDeposited = sumByType(transactions, TransactionType.DEPOSIT);
+        double totalWithdrawn = sumByType(transactions, TransactionType.WITHDRAWAL);
+        return new AccountSummaryResponse(accountNumber, totalDeposited, totalWithdrawn, transactions.size());
+    }
+
+    // Tekrar eden stream filtresini tek metotta toplar (DRY prensibi).
+    private double sumByType(List<Transaction> transactions, TransactionType type) {
+        return transactions.stream()
+                .filter(t -> t.getType() == type && t.getStatus() == TransactionStatus.SUCCESS)
                 .mapToDouble(Transaction::getAmount)
                 .sum();
     }
