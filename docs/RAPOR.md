@@ -483,7 +483,7 @@ Ayrı depo: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-2601090
 ## K2.1 Seçilen Uygulama
 
 - **Site / uygulama:** https://www.saucedemo.com (Sauce Labs'ın otomasyon eğitimi için yayımladığı demo mağaza).
-- **Neden seçildi:** Kararlı, herkese açık, giriş + ürün listeleme + sepet + ödeme akışı sunuyor; birden fazla sayfa ve işlev tek sitede sınanabiliyor. Yalnızca sitenin yayımladığı demo hesaplar kullanıldı; CAPTCHA/gerçek ödeme yok; toplam 16 kısa senaryo olduğundan siteye yük bindirilmedi.
+- **Neden seçildi:** Kararlı, herkese açık, giriş + ürün listeleme + sepet + ödeme akışı sunuyor; birden fazla sayfa ve işlev tek sitede sınanabiliyor. Yalnızca sitenin yayımladığı demo hesaplar kullanıldı; CAPTCHA/gerçek ödeme yok; toplam 19 kısa senaryo olduğundan siteye yük bindirilmedi.
 - **Test edilen akışlar:** (1) Giriş/çıkış, (2) ürün sepete ekleme–çıkarma, (3) ödeme akışı (bilgi formu → özet → sipariş tamamlandı).
 
 ## K2.2 Senaryo Tablosu
@@ -492,8 +492,10 @@ Ayrı depo: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-2601090
 |---|---|---|---|---|
 | `giris.feature` | 6 (1 + 4 + 1) | 2 pozitif / 4 negatif | Evet (4 örnek) | Geçerli giriş; kilitli kullanıcı, yanlış şifre, boş kullanıcı adı, boş şifre; çıkış |
 | `sepet.feature` | 6 (1 + 3 + 2) | 5 pozitif / 1 karşıt akış | Evet (3 örnek) | Ürün ekleme, farklı ürünler, iki ürün, ürün çıkarma |
-| `odeme.feature` | 4 (1 + 3) | 1 pozitif / 3 negatif | Evet (3 örnek) | Başarılı sipariş; ad, soyad, posta kodu eksik |
-| **Toplam** | **16** | | 3 Outline | 3 feature, 16 senaryo |
+| `odeme.feature` | 5 (1 + 3 + 1) | 1 pozitif / 3 negatif / 1 alternatif akış | Evet (3 örnek) | Başarılı sipariş; ad, soyad, posta kodu eksik; ödemeden vazgeçilince sepete dönüş ve ürünün korunması |
+| `odeme_ozeti.feature` | 1 | 1 pozitif (hesaplama) | Hayır | İki ürünlü siparişte ara toplam = ürün fiyatları toplamı; toplam = ara toplam + vergi (tutarlar sayfadan okunup kodda hesaplanır) |
+| `detay.feature` | 1 | 1 pozitif (tutarlılık) | Hayır | Ürün detayındaki ad ve fiyat listedekiyle aynı; geri düğmesi listeye döner |
+| **Toplam** | **19** | | 3 Outline | 5 feature, 19 senaryo |
 
 ## K2.3 Page Object Model Yapısı
 
@@ -502,10 +504,11 @@ Ayrı depo: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-2601090
 | `BasePage` | Ortak bekleme yardımcıları (`WebDriverWait` + `ExpectedConditions`), tıklama/yazma/okuma |
 | `LoginPage` | Giriş sayfası: kullanıcı adı, şifre, giriş düğmesi, hata mesajı |
 | `InventoryPage` | Ürünler sayfası: sepete ekleme, sepet rozeti, sepete gitme, menüden çıkış |
+| `ProductDetailPage` | Ürün detay sayfası: ad, fiyat, listeye dönüş |
 | `CartPage` | Sepet sayfası: ürün listesi, ürün çıkarma, ödemeye geçiş |
-| `CheckoutPage` | Ödeme: bilgi formu, onay (Finish), tamamlandı mesajı, doğrulama hataları |
+| `CheckoutPage` | Ödeme: bilgi formu, iptal (Cancel), onay (Finish), özet tutarları (ara toplam, vergi, toplam), tamamlandı mesajı, doğrulama hataları |
 
-Adım tanımları (`GirisAdimlari`, `SepetAdimlari`, `OdemeAdimlari`) hiçbir locator içermez; yalnızca page metotlarını çağırır. `TestContext` (PicoContainer) senaryo başına bir tarayıcı ve sayfa nesnelerini paylaştırır; `Hooks` başarısızlıkta ekran görüntüsü alır ve tarayıcıyı kapatır.
+Adım tanımları (`GirisAdimlari`, `SepetAdimlari`, `OdemeAdimlari`, `DetayAdimlari`) hiçbir locator içermez; yalnızca page metotlarını çağırır. `TestContext` (PicoContainer) senaryo başına bir tarayıcı ve sayfa nesnelerini paylaştırır; `Hooks` başarısızlıkta ekran görüntüsü alır ve tarayıcıyı kapatır.
 
 ## K2.4 Bekleme (Wait) Stratejisi
 
@@ -521,12 +524,13 @@ Adım tanımları (`GirisAdimlari`, `SepetAdimlari`, `OdemeAdimlari`) hiçbir lo
 | Sepet rozeti 0 olunca DOM'dan kalkıyor | Görünürlük yerine `invisibilityOfElementLocated` beklendi |
 | Tarayıcı kalıntısı sonraki senaryoyu etkiler | Her senaryoda yeni tarayıcı, `@After` içinde `quit`; CI'da şifre yöneticisi/kaydet penceresi kapalı seçeneklerle |
 | CI'da pencere yok | `-Dheadless=true` ile headless Chrome |
+| Sepet sayfasında ürün adı okunurken `StaleElementReferenceException` (CI'daki ilk koşuda 16 senaryodan 1'i) | Okuma, `BasePage.metinleriAl` içinde `WebDriverWait.ignoring(StaleElementReferenceException)` ile baştan denenir; `Thread.sleep` eklenmedi |
 
 ## K2.6 Çalıştırma Sonucu
 
-`mvn test -Dheadless=true` → `Tests run: 16, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`; GitHub Actions headless Chrome).
+`mvn test -Dheadless=true` → `Tests run: 19, Failures: 0, Errors: 0, Skipped: 0` (`BUILD SUCCESS`; GitHub Actions headless Chrome).
 
 Cucumber HTML raporu CI'da `target/cucumber.html` olarak artifact'a yüklenir (yerelde `mvn test` sonrası `target/cucumber.html`). CI çalışması:
 
 ![Kısım 2 CI](img/k2-ci-yesil.png)
-GitHub Actions: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015/actions/runs/48076632088 (başarılı; rozet depo README'sinde).
+GitHub Actions: https://github.com/ArdaBerkayGurbuz/bil002-selenium-cucumber-26010903015/actions/runs/48081817103 (başarılı; rozet depo README'sinde).
