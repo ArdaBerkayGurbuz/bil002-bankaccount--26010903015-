@@ -1,0 +1,12 @@
+Etiket                                                 Örnek   Ort(ms)  90p(ms)   İstek/sn   Hata %
+Sayaçları kur                                              1     817.0      817        1.2     0.00
+Hesap aç - yatırma hesabı (0 TL)                           1     669.0      669        1.5     0.00
+Hesap aç - transfer kaynağı A (100000 TL)                  1     153.0      153        6.5     0.00
+Hesap aç - transfer hedefi B (0 TL)                        1     157.0      157        6.4     0.00
+Para yatır 10 TL                                        6290     124.8      150      104.8     0.00
+Bakiye sorgula                                          6268     120.8      143      105.2     0.00
+Transfer A -> B (1 TL)                                  2477     116.9      135       82.4     0.00
+Son bakiye - yatırma hesabı                                1     229.0      229        4.4     0.00
+Son bakiye - A                                             1     161.0      161        6.2     0.00
+Son bakiye - B                                             1     108.0      108        9.3     0.00
+Tutarlılık kontrolü                                        1     409.0      409        2.4   100.00

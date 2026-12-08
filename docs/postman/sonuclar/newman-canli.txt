@@ -1,0 +1,442 @@
+node.exe : npm warn deprecated har-validator@5.1.5: this library is no longer supported
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn deprec...onger supported:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+npm warn deprecated uuid@3.4.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  F
+or CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated uuid@8.3.2: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  F
+or CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+npm warn deprecated @faker-js/faker@5.5.3: Please update to a newer version.
+(node:23996) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+
+BIL002 BankAccount API
+
+Ôûí 1. Hesap a├ğma ve sorgulama
+Ôöö PM-01 Hesap a├ğ (STANDARD, 1000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 805B, 370ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-02 Hesap a├ğ (PREMIUM, 30000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 803B, 146ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-03 Hesap a├ğ - bo┼ş ad (R-1.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [400 Bad Request, 743B, 186ms]
+  ÔêÜ  Durum kodu 400 (R-1.1 bo┼ş ad)
+
+Ôöö PM-04 Hesap a├ğ - ge├ğersiz t├╝r (R-1.2)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [400 Bad Request, 762B, 144ms]
+  ÔêÜ  Durum kodu 400 (R-1.2 ge├ğersiz t├╝r)
+
+Ôöö PM-05 Hesap a├ğ - negatif bakiye (R-1.4, H-02)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 795B, 130ms]
+  1. Durum kodu 400 (R-1.4 negatif ba┼şlang─▒├ğ bakiyesi)
+
+Ôöö PM-06 Hesap a├ğ - bozuk JSON
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [400 Bad Request, 752B, 119ms]
+  ÔêÜ  Durum kodu 400 (bozuk JSON, B├Âl├╝m 7)
+
+Ôöö PM-07 T├╝m hesaplar─▒ listele
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [200 OK, 1.22kB, 133ms]
+  ÔêÜ  Durum kodu 200
+  ÔêÜ  A├ğ─▒lan hesap listede var
+
+Ôöö PM-08 Hesap sorgula (var)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349 [200 OK, 812B, 203ms]
+  ÔêÜ  Durum kodu 200 (R-10.1)
+  ÔêÜ  Hesap no e┼şle┼şiyor
+
+Ôöö PM-09 Hesap sorgula (yok) - 404 (R-10.2, H-14)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/0000000000 [200 OK, 544B, 120ms]
+  2. Durum kodu 404 (R-10.2 olmayan hesap)
+
+Ôûí 2. Para yat─▒rma
+Ôöö PM-10 Para yat─▒r 500 TL
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/deposit [200 OK, 819B, 231ms]
+  ÔêÜ  Durum kodu 200 (R-2.5)
+  ÔêÜ  Bakiye 1500 olmal─▒
+
+Ôöö PM-11 Para yat─▒r 0 TL (R-2.2, H-01)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/deposit [200 OK, 812B, 166ms]
+  3. Durum kodu 400 (R-2.2 s─▒f─▒r tutar)
+
+Ôöö PM-12 Para yat─▒r negatif (R-2.2)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/deposit [400 Bad Request, 779B, 121ms]
+  ÔêÜ  Durum kodu 400 (R-2.2 negatif tutar)
+
+Ôöö PM-13 STANDARD limit a┼ş─▒m─▒ 10000.01 (R-2.4)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/deposit [422 Unprocessable Entity, 806B, 132ms]
+  ÔêÜ  Durum kodu 422 (R-2.4 limit a┼ş─▒m─▒)
+
+Ôöö PM-14 Para yat─▒r - olmayan hesap (R-2.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/0000000000/deposit [404 Not Found, 780B, 257ms]
+  ÔêÜ  Durum kodu 404 (R-2.1)
+
+Ôöö PM-15 Para yat─▒r - eksik alan
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/deposit [400 Bad Request, 762B, 126ms]
+  ÔêÜ  Durum kodu 400 (eksik amount)
+
+Ôöö PM-16 PREMIUM 20000 TL yat─▒r (t├╝r limiti)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/2847459444/deposit [200 OK, 813B, 134ms]
+  ÔêÜ  Durum kodu 200 (PREMIUM limiti 50000)
+  ÔêÜ  Bakiye 50000 olmal─▒
+
+Ôöö PM-17 PREMIUM limit a┼ş─▒m─▒ 50000.01 (R-2.4)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/2847459444/deposit [422 Unprocessable Entity, 804B, 201ms]
+  ÔêÜ  Durum kodu 422 (R-2.4 limit a┼ş─▒m─▒)
+
+Ôöö PM-18 Reddedilen yat─▒rma FAILED kayd─▒ b─▒rakmal─▒ (R-2.7, H-12)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/transactions [200 OK, 968B, 134ms]
+  ÔêÜ  Durum kodu 200 (R-9.2)
+  4. FAILED DEPOSIT kayd─▒ var (R-2.7)
+
+Ôûí 3. Para ├ğekme ve g├╝nl├╝k limit
+Ôöö PM-19 Para ├ğek 200 TL
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/withdraw [200 OK, 827B, 145ms]
+  ÔêÜ  Durum kodu 200 (R-3.6)
+  ÔêÜ  Bakiye 1300 olmal─▒
+
+Ôöö PM-20 Yetersiz bakiye (R-3.4)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/withdraw [422 Unprocessable Entity, 769B, 132ms]
+  ÔêÜ  Durum kodu 422 (R-3.4 yetersiz bakiye)
+
+Ôöö PM-21 Para ├ğek 0 TL (R-3.2)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/withdraw [400 Bad Request, 787B, 142ms]
+  ÔêÜ  Durum kodu 400 (R-3.2 s─▒f─▒r tutar)
+
+Ôöö PM-22 Para ├ğek - olmayan hesap (R-3.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/0000000000/withdraw [404 Not Found, 779B, 161ms]
+  ÔêÜ  Durum kodu 404 (R-3.1)
+
+Ôöö PM-23 Hesap a├ğ (STANDARD, 100 TL) - tam bakiye testi
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 807B, 142ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-24 Tam bakiye ├ğek (R-3.4, H-04)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/6906658344/withdraw [422 Unprocessable Entity, 769B, 125ms]
+  5. Durum kodu 200 (R-3.4 bakiyenin tamam─▒ ├ğekilebilir)
+  6. Bakiye 0 olmal─▒
+
+Ôöö PM-25 Hesap a├ğ (STANDARD, 10000 TL) - g├╝nl├╝k limit testi
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 803B, 128ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-26 G├╝nl├╝k limit tam 5000 TL ├ğek (R-3.5)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8516458345/withdraw [200 OK, 818B, 128ms]
+  ÔêÜ  Durum kodu 200 (R-3.5 limit dahil)
+  ÔêÜ  Bakiye 5000 olmal─▒
+
+Ôöö PM-27 Limit dolunca 0.01 TL ├ğek (R-3.5)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8516458345/withdraw [422 Unprocessable Entity, 793B, 126ms]
+  ÔêÜ  Durum kodu 422 (R-3.5 g├╝nl├╝k limit a┼ş─▒m─▒)
+
+Ôöö PM-28 Reddedilen ├ğekme FAILED kayd─▒ b─▒rakmal─▒ (R-3.8, H-13)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8516458345/transactions [200 OK, 794B, 130ms]
+  ÔêÜ  Durum kodu 200 (R-9.2)
+  7. FAILED WITHDRAWAL kayd─▒ var (R-3.8)
+
+Ôöö PM-29 Hesap a├ğ (PREMIUM, 25000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 807B, 127ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-30 PREMIUM g├╝nl├╝k limit tam 20000 TL ├ğek (R-3.5, H-05)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9865957739/withdraw [422 Unprocessable Entity, 790B, 177ms]
+  8. Durum kodu 200 (R-3.5 PREMIUM limit dahil)
+  9. Bakiye 5000 olmal─▒
+
+Ôûí 4. Durum ge├ği┼şleri
+Ôöö PM-31 Hesap a├ğ (STANDARD, 500 TL) - durum testleri
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 801B, 123ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-32 Dondur (ACTIVE -> FROZEN)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/freeze [200 OK, 823B, 170ms]
+  ÔêÜ  Durum kodu 200 (R-5.2)
+  ÔêÜ  Hesap durumu FROZEN olmal─▒
+  ÔêÜ  Bakiye 500 olmal─▒
+
+Ôöö PM-33 Tekrar dondur (R-5.1, H-06)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/freeze [200 OK, 808B, 130ms]
+ 10. Durum kodu 409 (R-5.1 zaten FROZEN)
+
+Ôöö PM-34 Dondurulmu┼ş hesaba yat─▒r (R-2.3)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/deposit [409 Conflict, 763B, 132ms]
+  ÔêÜ  Durum kodu 409 (R-2.3)
+
+Ôöö PM-35 Dondurulmu┼ş hesaptan ├ğek (R-3.3, H-03)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/withdraw [200 OK, 823B, 143ms]
+ 11. Durum kodu 409 (R-3.3)
+
+Ôöö PM-36 Hedef dondurulmu┼ş transfer (R-4.3, H-08)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [200 OK, 709B, 152ms]
+ 12. Durum kodu 409 (R-4.3 hedef FROZEN)
+
+Ôöö PM-37 Dondurulmu┼ş hesaba faiz (R-8.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/interest [409 Conflict, 763B, 125ms]
+  ÔêÜ  Durum kodu 409 (R-8.1)
+
+Ôöö PM-38 Dondurulmu┼ş hesab─▒n ge├ğmi┼şi sorgulanabilir (R-9.4)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/transactions [200 OK, 983B, 139ms]
+  ÔêÜ  Durum kodu 200 (R-9.4)
+
+Ôöö PM-39 Dondurmay─▒ kald─▒r (FROZEN -> ACTIVE)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/unfreeze [200 OK, 821B, 132ms]
+  ÔêÜ  Durum kodu 200 (R-6.2)
+  ÔêÜ  Hesap durumu ACTIVE olmal─▒
+
+Ôöö PM-40 ACTIVE hesapta unfreeze (R-6.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/unfreeze [409 Conflict, 783B, 128ms]
+  ÔêÜ  Durum kodu 409 (R-6.1)
+
+Ôöö PM-41 Hesap a├ğ (STANDARD, 0 TL) - kapatma testi
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 800B, 117ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-42 Bakiye 0 iken kapat (R-7.3)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8486062502/close [200 OK, 809B, 148ms]
+  ÔêÜ  Durum kodu 200 (R-7.3)
+  ÔêÜ  Hesap durumu CLOSED olmal─▒
+
+Ôöö PM-43 Tekrar kapat (R-7.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8486062502/close [409 Conflict, 748B, 121ms]
+  ÔêÜ  Durum kodu 409 (R-7.1 zaten CLOSED)
+
+Ôöö PM-44 Kapal─▒ hesab─▒ dondur
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8486062502/freeze [409 Conflict, 744B, 128ms]
+  ÔêÜ  Durum kodu 409 (┬ğ4.2 CLOSED + freeze)
+
+Ôöö PM-45 Kapal─▒ hesab─▒ a├ğ (R-7.4)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8486062502/unfreeze [409 Conflict, 775B, 120ms]
+  ÔêÜ  Durum kodu 409 (R-7.4 CLOSED son durum)
+
+Ôöö PM-46 Kapal─▒ hesaba yat─▒r (R-2.3)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8486062502/deposit [409 Conflict, 765B, 123ms]
+  ÔêÜ  Durum kodu 409 (R-2.3)
+
+Ôöö PM-47 Bakiyeli hesab─▒ kapat (R-7.2, H-07)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9763970287/close [200 OK, 821B, 115ms]
+ 13. Durum kodu 409 (R-7.2 bakiye != 0)
+
+Ôûí 5. Transfer ve i┼şlem ge├ğmi┼şi
+Ôöö PM-48 Transfer 100 TL (R-4.6)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [200 OK, 712B, 154ms]
+  ÔêÜ  Durum kodu 200 (R-4.6)
+
+Ôöö PM-49 Ayn─▒ hesaba transfer (R-4.4, H-09)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [200 OK, 709B, 311ms]
+ 14. Durum kodu 400 (R-4.4 ayn─▒ hesap)
+
+Ôöö PM-50 Yetersiz bakiye transfer (R-4.5)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [422 Unprocessable Entity, 777B, 117ms]
+  ÔêÜ  Durum kodu 422 (R-4.5 yetersiz bakiye)
+
+Ôöö PM-51 Olmayan hedef hesap (R-4.2)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [404 Not Found, 770B, 124ms]
+  ÔêÜ  Durum kodu 404 (R-4.2)
+
+Ôöö PM-52 S─▒f─▒r tutarl─▒ transfer (R-4.1)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [400 Bad Request, 786B, 116ms]
+  ÔêÜ  Durum kodu 400 (R-4.1)
+
+Ôöö PM-53 Eksik alanl─▒ transfer
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/transfer [400 Bad Request, 778B, 126ms]
+  ÔêÜ  Durum kodu 400 (eksik toAccount)
+
+Ôöö PM-54 ─░┼şlem ge├ğmi┼şi (alternatif yol) TRANSFER kayd─▒ i├ğerir
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/8149823349 [200 OK, 1.96kB, 123ms]
+  ÔêÜ  Durum kodu 200 (R-9.2)
+  ÔêÜ  TRANSFER / SUCCESS kayd─▒ var (R-4.7)
+
+Ôöö PM-55 ─░┼şlem ge├ğmi┼şi - olmayan hesap (R-9.1)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/transactions/0000000000 [404 Not Found, 780B, 150ms]
+  ÔêÜ  Durum kodu 404 (R-9.1)
+
+Ôûí 6. Faiz hesaplama
+Ôöö PM-56 Hesap a├ğ (STANDARD, 12000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 805B, 133ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-57 Faiz uygula - 12000 TL STANDARD (R-8.2)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/5235174667/interest [200 OK, 814B, 127ms]
+  ÔêÜ  Durum kodu 200 (R-8.2)
+  ÔêÜ  Bakiye 12030 olmal─▒
+
+Ôöö PM-58 Hesap a├ğ (STANDARD, 1000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 807B, 124ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-59 Faiz uygula - 1000 TL STANDARD = 2,50 TL (R-8.3, H-10)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/9669910399/interest [200 OK, 817B, 117ms]
+  ÔêÜ  Durum kodu 200 (R-8.3)
+ 15. Bakiye 1002.5 olmal─▒
+
+Ôöö PM-60 Hesap a├ğ (PREMIUM, 1000 TL)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts [201 Created, 801B, 113ms]
+  ÔêÜ  Durum kodu 201 Created (R-1.6)
+  ÔêÜ  Hesap ACTIVE durumda a├ğ─▒ld─▒
+  ÔêÜ  Ba┼şlang─▒├ğ bakiyesi do─şru (R-1.4)
+  ÔêÜ  Hesap no 10 haneli ve 0 ile ba┼şlam─▒yor (R-1.5)
+
+Ôöö PM-61 Faiz uygula - 1000 TL PREMIUM = 4,17 TL (R-8.3, H-10)
+  POST https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/7296291636/interest [200 OK, 813B, 131ms]
+  ÔêÜ  Durum kodu 200 (R-8.3)
+ 16. Bakiye 1004.17 olmal─▒
+
+Ôöö PM-62 Faiz kayd─▒ i┼şlem ge├ğmi┼şinde (R-8.5)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/5235174667/transactions [200 OK, 801B, 119ms]
+  ÔêÜ  Durum kodu 200
+  ÔêÜ  INTEREST / SUCCESS kayd─▒ var (R-8.5)
+
+Ôûí 7. Yaln─▒zca yerel - TDD ├Âzelli─şi (canl─▒da ├ğal─▒┼şt─▒rmay─▒n)
+Ôöö PM-63 Hesap ├Âzeti (yaln─▒zca YEREL, TDD ile eklendi)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/8149823349/summary [404 Not Found, 891B, 249ms]
+ 17. Durum kodu 200
+ 18. ├ûzet alanlar─▒ var
+
+Ôöö PM-64 Hesap ├Âzeti - olmayan hesap 404 (yaln─▒zca YEREL)
+  GET https://lab.mykucukkara.com/s/TOKEN_GIZLI/api/accounts/0000000000/summary [404 Not Found, 891B, 117ms]
+  ÔêÜ  Durum kodu 404
+
+ÔöîÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö¼ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÉ
+Ôöé                         Ôöé           executed Ôöé             failed Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé              iterations Ôöé                  1 Ôöé                  0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé                requests Ôöé                 64 Ôöé                  0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé            test-scripts Ôöé                 64 Ôöé                  0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé      prerequest-scripts Ôöé                  0 Ôöé                  0 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö╝ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé              assertions Ôöé                114 Ôöé                 18 Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔö┤ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé total run duration: 14.9s                                         Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé total data received: 13.56kB (approx)                             Ôöé
+Ôö£ÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöñ
+Ôöé average response time: 147ms [min: 113ms, max: 370ms, s.d.: 46ms] Ôöé
+ÔööÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöÇÔöİ
+
+[31m   # [39m[31m failure        [39m[31m detail                                                                                                                  [39m
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 01.  AssertionError  Durum kodu 400 (R-1.4 negatif ba┼şlang─▒├ğ bakiyesi)                                                                       
+                      expected response to have status code 400 but got 201                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "1. Hesap a├ğma ve sorgulama / PM-05 Hesap a├ğ - negatif bakiye (R-1.4, H-02)"                                     
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 02.  AssertionError  Durum kodu 404 (R-10.2 olmayan hesap)                                                                                   
+                      expected response to have status code 404 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "1. Hesap a├ğma ve sorgulama / PM-09 Hesap sorgula (yok) - 404 (R-10.2, H-14)"                                    
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 03.  AssertionError  Durum kodu 400 (R-2.2 s─▒f─▒r tutar)                                                                                      
+                      expected response to have status code 400 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "2. Para yat─▒rma / PM-11 Para yat─▒r 0 TL (R-2.2, H-01)"                                                          
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 04.  AssertionError  FAILED DEPOSIT kayd─▒ var (R-2.7)                                                                                        
+                      expected false to be true                                                                                               
+                      at assertion:1 in test-script                                                                                           
+                      inside "2. Para yat─▒rma / PM-18 Reddedilen yat─▒rma FAILED kayd─▒ b─▒rakmal─▒ (R-2.7, H-12)"                                
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 05.  AssertionError  Durum kodu 200 (R-3.4 bakiyenin tamam─▒ ├ğekilebilir)                                                                     
+                      expected response to have status code 200 but got 422                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "3. Para ├ğekme ve g├╝nl├╝k limit / PM-24 Tam bakiye ├ğek (R-3.4, H-04)"                                             
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 06.  AssertionError  Bakiye 0 olmal─▒                                                                                                         
+                      expected undefined to be a number                                                                                       
+                      at assertion:1 in test-script                                                                                           
+                      inside "3. Para ├ğekme ve g├╝nl├╝k limit / PM-24 Tam bakiye ├ğek (R-3.4, H-04)"                                             
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 07.  AssertionError  FAILED WITHDRAWAL kayd─▒ var (R-3.8)                                                                                     
+                      expected false to be true                                                                                               
+                      at assertion:1 in test-script                                                                                           
+                      inside "3. Para ├ğekme ve g├╝nl├╝k limit / PM-28 Reddedilen ├ğekme FAILED kayd─▒ b─▒rakmal─▒ (R-3.8, H-13)"                    
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 08.  AssertionError  Durum kodu 200 (R-3.5 PREMIUM limit dahil)                                                                              
+                      expected response to have status code 200 but got 422                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "3. Para ├ğekme ve g├╝nl├╝k limit / PM-30 PREMIUM g├╝nl├╝k limit tam 20000 TL ├ğek (R-3.5, H-05)"                      
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 09.  AssertionError  Bakiye 5000 olmal─▒                                                                                                      
+                      expected undefined to be a number                                                                                       
+                      at assertion:1 in test-script                                                                                           
+                      inside "3. Para ├ğekme ve g├╝nl├╝k limit / PM-30 PREMIUM g├╝nl├╝k limit tam 20000 TL ├ğek (R-3.5, H-05)"                      
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 10.  AssertionError  Durum kodu 409 (R-5.1 zaten FROZEN)                                                                                     
+                      expected response to have status code 409 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "4. Durum ge├ği┼şleri / PM-33 Tekrar dondur (R-5.1, H-06)"                                                         
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 11.  AssertionError  Durum kodu 409 (R-3.3)                                                                                                  
+                      expected response to have status code 409 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "4. Durum ge├ği┼şleri / PM-35 Dondurulmu┼ş hesaptan ├ğek (R-3.3, H-03)"                                              
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 12.  AssertionError  Durum kodu 409 (R-4.3 hedef FROZEN)                                                                                     
+                      expected response to have status code 409 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "4. Durum ge├ği┼şleri / PM-36 Hedef dondurulmu┼ş transfer (R-4.3, H-08)"                                            
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 13.  AssertionError  Durum kodu 409 (R-7.2 bakiye != 0)                                                                                      
+                      expected response to have status code 409 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "4. Durum ge├ği┼şleri / PM-47 Bakiyeli hesab─▒ kapat (R-7.2, H-07)"                                                 
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 14.  AssertionError  Durum kodu 400 (R-4.4 ayn─▒ hesap)                                                                                       
+                      expected response to have status code 400 but got 200                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "5. Transfer ve i┼şlem ge├ğmi┼şi / PM-49 Ayn─▒ hesaba transfer (R-4.4, H-09)"                                        
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 15.  AssertionError  Bakiye 1002.5 olmal─▒                                                                                                    
+                      expected 1002 to be close to 1002.5 +/- 0.001                                                                           
+                      at assertion:1 in test-script                                                                                           
+                      inside "6. Faiz hesaplama / PM-59 Faiz uygula - 1000 TL STANDARD = 2,50 TL (R-8.3, H-10)"                               
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 16.  AssertionError  Bakiye 1004.17 olmal─▒                                                                                                   
+                      expected 1004 to be close to 1004.17 +/- 0.001                                                                          
+                      at assertion:1 in test-script                                                                                           
+                      inside "6. Faiz hesaplama / PM-61 Faiz uygula - 1000 TL PREMIUM = 4,17 TL (R-8.3, H-10)"                                
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 17.  AssertionError  Durum kodu 200                                                                                                          
+                      expected response to have status code 200 but got 404                                                                   
+                      at assertion:0 in test-script                                                                                           
+                      inside "7. Yaln─▒zca yerel - TDD ├Âzelli─şi (canl─▒da ├ğal─▒┼şt─▒rmay─▒n) / PM-63 Hesap ├Âzeti (yaln─▒zca YEREL, TDD ile eklendi)" 
+[90m     [39m[90m                [39m[90m                                                                                                                         [39m
+ 18.  AssertionError  ├ûzet alanlar─▒ var                                                                                                       
+                      expected { ÔÇĞ(5) } to have property 'totalDeposited'                                                                     
+                      at assertion:1 in test-script                                                                                           
+                      inside "7. Yaln─▒zca yerel - TDD ├Âzelli─şi (canl─▒da ├ğal─▒┼şt─▒rmay─▒n) / PM-63 Hesap ├Âzeti (yaln─▒zca YEREL, TDD ile eklendi)" 

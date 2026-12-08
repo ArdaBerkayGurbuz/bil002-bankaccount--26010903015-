@@ -1,0 +1,2 @@
+YATIRMA  -> basarili istek: 6290, beklenen bakiye: 62900.0, gercek bakiye: 46910.0, tutarli: false
+TRANSFER -> basarili istek: 2477, A: 98121.0, B: 1932.0, toplam (beklenen 100000): 100053.0, toplam tutarli: false, B beklenen: 2477.0, B tutarli: false

@@ -1,0 +1,17 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using performans\bankaccount-yuk-testi.jmx
+Starting standalone test @ 2026 Dec 8 17:18:43 TRT (1796739523545)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +   2476 in 00:00:16 =  153.3/s Avg:   126 Min:    98 Max:   817 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary +   6470 in 00:00:30 =  215.8/s Avg:   125 Min:    97 Max:   492 Err:     0 (0.00%) Active: 50 Started: 50 Finished: 0
+summary =   8946 in 00:00:46 =  193.9/s Avg:   125 Min:    97 Max:   817 Err:     0 (0.00%)
+summary +   4658 in 00:00:30 =  155.1/s Avg:   115 Min:    97 Max:   396 Err:     0 (0.00%) Active: 20 Started: 70 Finished: 50
+summary =  13604 in 00:01:16 =  178.6/s Avg:   122 Min:    97 Max:   817 Err:     0 (0.00%)
+summary +   1439 in 00:00:17 =   84.3/s Avg:   119 Min:    99 Max:   409 Err:     1 (0.07%) Active: 0 Started: 1 Finished: 1
+summary =  15043 in 00:01:33 =  161.3/s Avg:   121 Min:    97 Max:   817 Err:     1 (0.01%)
+Tidying up ...    @ 2026 Dec 8 17:20:17 TRT (1796739617129)
+... end of run
